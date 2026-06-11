@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Social Media 灵感库</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0f0f0f;
+    --surface: #1a1a1a;
+    --surface2: #242424;
+    --border: #2e2e2e;
+    --accent: #ff5c35;
+    --accent2: #ffb347;
+    --text: #f0f0f0;
+    --text-muted: #888;
+    --tag-bg: #2a2a2a;
+    --radius: 12px;
+    --font: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    min-height: 100vh;
+    padding: 24px;
+  }
+
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .logo {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+  }
+  .logo span { color: var(--accent); }
+
+  .stats {
+    display: flex;
+    gap: 16px;
+  }
+  .stat {
+    text-align: center;
+  }
+  .stat-num {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .stat-label {
+    font-size: 11px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  /* Filters */
+  .filters {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .filter-btn {
+    padding: 6px 14px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-muted);
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .filter-btn:hover, .filter-btn.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+  .filter-sep {
+    width: 1px;
+    height: 24px;
+    background: var(--border);
+    margin: 0 4px;
+  }
+  .search-box {
+    margin-left: auto;
+    padding: 6px 14px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 13px;
+    width: 200px;
+    outline: none;
+    transition: border 0.15s;
+  }
+  .search-box:focus { border-color: var(--accent); }
+  .search-box::placeholder { color: var(--text-muted); }
+
+  /* Grid */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 16px;
+  }
+
+  /* Card */
+  .card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    transition: transform 0.15s, border-color 0.15s;
+  }
+  .card:hover {
+    transform: translateY(-2px);
+    border-color: #444;
+  }
+
+  .card-thumb {
+    width: 100%;
+    height: 140px;
+    background: var(--surface2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .card-thumb-emoji {
+    font-size: 48px;
+    opacity: 0.7;
+  }
+  .platform-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    padding: 3px 9px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+  }
+  .tiktok { background: #ff0050; color: #fff; }
+  .instagram { background: #c13584; color: #fff; }
+  .xiaohongshu { background: #ff2442; color: #fff; }
+  .youtube { background: #ff0000; color: #fff; }
+
+  .card-body { padding: 14px; }
+
+  .card-title {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+    margin-bottom: 8px;
+  }
+
+  .card-meta {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .tag {
+    padding: 3px 9px;
+    border-radius: 8px;
+    background: var(--tag-bg);
+    font-size: 11px;
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+  }
+  .tag.client { color: var(--accent2); border-color: #3a2e1a; background: #1e1a0f; }
+  .tag.type { color: #7ec8f0; border-color: #1a2a3a; background: #0f1a22; }
+
+  .card-note {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.5;
+    margin-bottom: 10px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--border);
+    padding-top: 10px;
+    margin-top: 4px;
+  }
+  .card-date { font-size: 11px; color: var(--text-muted); }
+  .card-actions { display: flex; gap: 8px; }
+  .icon-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--text-muted);
+    font-size: 14px;
+    padding: 2px 4px;
+    border-radius: 4px;
+    transition: color 0.15s;
+  }
+  .icon-btn:hover { color: var(--accent); }
+
+  /* Add button */
+  .add-btn {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    font-size: 26px;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(255,92,53,0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.15s, box-shadow 0.15s;
+    z-index: 100;
+  }
+  .add-btn:hover { transform: scale(1.08); box-shadow: 0 6px 24px rgba(255,92,53,0.5); }
+
+  /* Modal */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 200;
+    padding: 20px;
+    display: none;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--surface);
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    width: 100%;
+    max-width: 480px;
+    padding: 24px;
+  }
+  .modal h2 { font-size: 18px; margin-bottom: 20px; }
+  .form-group { margin-bottom: 16px; }
+  .form-group label {
+    display: block;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface2);
+    color: var(--text);
+    font-size: 14px;
+    font-family: var(--font);
+    outline: none;
+    transition: border 0.15s;
+    resize: vertical;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus { border-color: var(--accent); }
+  .form-group select option { background: var(--surface2); }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+  .modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px; }
+  .btn {
+    padding: 9px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: opacity 0.15s;
+  }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-secondary { background: var(--surface2); color: var(--text-muted); border: 1px solid var(--border); }
+  .btn:hover { opacity: 0.85; }
+
+  .empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--text-muted);
+    grid-column: 1 / -1;
+  }
+  .empty-state .icon { font-size: 48px; margin-bottom: 12px; }
+  .empty-state p { font-size: 14px; }
+
+  /* Priority dot */
+  .priority-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 4px;
+  }
+  .p-high { background: #ff5c35; }
+  .p-mid  { background: #ffb347; }
+  .p-low  { background: #4caf8a; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">✦ 灵感<span>库</span></div>
+  <div class="stats">
+    <div class="stat"><div class="stat-num" id="total-count">0</div><div class="stat-label">总灵感</div></div>
+    <div class="stat"><div class="stat-num" id="client-count">0</div><div class="stat-label">客户</div></div>
+    <div class="stat"><div class="stat-num" id="unused-count">0</div><div class="stat-label">待使用</div></div>
+  </div>
+</header>
+
+<div class="filters">
+  <button class="filter-btn active" data-filter="all">全部</button>
+  <div class="filter-sep"></div>
+  <button class="filter-btn" data-filter-client="restaurant">🍜 餐厅</button>
+  <button class="filter-btn" data-filter-client="cafe">☕ 咖啡</button>
+  <button class="filter-btn" data-filter-client="other">📦 其他</button>
+  <div class="filter-sep"></div>
+  <button class="filter-btn" data-filter-type="drinks">🧋 饮品</button>
+  <button class="filter-btn" data-filter-type="food">🍽️ 食物</button>
+  <button class="filter-btn" data-filter-type="trendy">🔥 Trendy</button>
+  <input class="search-box" placeholder="🔍 搜索灵感..." id="search-input" />
+</div>
+
+<div class="grid" id="grid"></div>
+
+<button class="add-btn" id="add-btn" title="添加灵感">＋</button>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <h2>＋ 添加新灵感</h2>
+    <div class="form-group">
+      <label>视频链接 / URL</label>
+      <input type="url" id="f-url" placeholder="https://www.tiktok.com/..." />
+    </div>
+    <div class="form-group">
+      <label>灵感标题 / 简述</label>
+      <input type="text" id="f-title" placeholder="例：餐厅出餐过程竖版视频" />
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>平台</label>
+        <select id="f-platform">
+          <option value="TikTok">TikTok</option>
+          <option value="Instagram">Instagram</option>
+          <option value="小红书">小红书</option>
+          <option value="YouTube">YouTube</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>内容类型</label>
+        <select id="f-type">
+          <option value="drinks">🧋 饮品</option>
+          <option value="food">🍽️ 食物</option>
+          <option value="trendy">🔥 Trendy</option>
+          <option value="other">📌 其他</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>适用客户</label>
+        <select id="f-client">
+          <option value="通用">通用</option>
+          <option value="餐厅">餐厅</option>
+          <option value="咖啡">咖啡</option>
+          <option value="其他">其他</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>优先级</label>
+        <select id="f-priority">
+          <option value="high">🔴 高</option>
+          <option value="mid" selected>🟡 中</option>
+          <option value="low">🟢 低</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>备注 / 拍摄思路</label>
+      <textarea id="f-note" rows="2" placeholder="可以参考这个节奏感，用在周末特餐推广..."></textarea>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" id="modal-cancel">取消</button>
+      <button class="btn btn-primary" id="modal-save">保存灵感</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const STORAGE_KEY = 'inspo_items';
+const TYPE_LABELS = { drinks:'饮品', food:'食物', trendy:'Trendy', other:'其他' };
+const TYPE_EMOJIS = { drinks:'🧋', food:'🍽️', trendy:'🔥', other:'📌' };
+const PLATFORM_CLASS = { TikTok:'tiktok', Instagram:'instagram', '小红书':'xiaohongshu', YouTube:'youtube' };
+
+let items = [];
+let filterAll = true, filterClient = null, filterType = null, searchQ = '';
+
+// Load from storage
+function loadItems() {
+  try {
+    const r = localStorage.getItem(STORAGE_KEY);
+    if (r) items = JSON.parse(r);
+  } catch(e) { items = []; }
+  render();
+}
+
+function saveItems() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+}
+
+function getFiltered() {
+  return items.filter(it => {
+    if (filterClient) {
+      const map = { restaurant:'餐厅', cafe:'咖啡', other:'其他' };
+      if (it.client !== map[filterClient] && filterClient !== 'all') {
+        if (!(filterClient === 'other' && it.client === '通用')) return false;
+      }
+    }
+    if (filterType && it.type !== filterType) return false;
+    if (searchQ) {
+      const q = searchQ.toLowerCase();
+      if (!it.title.toLowerCase().includes(q) && !(it.note||'').toLowerCase().includes(q) && !it.client.toLowerCase().includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+function render() {
+  const filtered = getFiltered();
+  const grid = document.getElementById('grid');
+
+  // Stats
+  const clients = new Set(items.map(i => i.client).filter(c => c !== '通用'));
+  document.getElementById('total-count').textContent = items.length;
+  document.getElementById('client-count').textContent = clients.size;
+  document.getElementById('unused-count').textContent = items.filter(i => !i.used).length;
+
+  if (filtered.length === 0) {
+    grid.innerHTML = `<div class="empty-state"><div class="icon">🎬</div><p>暂无灵感，点击右下角 ＋ 开始添加</p></div>`;
+    return;
+  }
+
+  grid.innerHTML = filtered.map((it, idx) => {
+    const realIdx = items.indexOf(it);
+    const platClass = PLATFORM_CLASS[it.platform] || 'tiktok';
+    const emoji = TYPE_EMOJIS[it.type] || '📌';
+    const typeLabel = TYPE_LABELS[it.type] || it.type;
+    const pClass = it.priority === 'high' ? 'p-high' : it.priority === 'low' ? 'p-low' : 'p-mid';
+    const dateStr = new Date(it.date).toLocaleDateString('zh-CN', { month:'short', day:'numeric' });
+    const usedStyle = it.used ? 'opacity:0.5' : '';
+    return `
+    <div class="card" style="${usedStyle}">
+      <div class="card-thumb">
+        <div class="card-thumb-emoji">${emoji}</div>
+        <span class="platform-badge ${platClass}">${it.platform}</span>
+      </div>
+      <div class="card-body">
+        <div class="card-title"><span class="priority-dot ${pClass}"></span>${it.title || '未命名灵感'}</div>
+        <div class="card-meta">
+          <span class="tag client">${it.client}</span>
+          <span class="tag type">${typeLabel}</span>
+        </div>
+        ${it.note ? `<div class="card-note">${it.note}</div>` : ''}
+        ${it.url ? `<div style="margin-bottom:8px"><a href="${it.url}" target="_blank" style="font-size:11px;color:#7ec8f0;text-decoration:none;word-break:break-all;">🔗 查看原视频</a></div>` : ''}
+        <div class="card-footer">
+          <span class="card-date">${dateStr}</span>
+          <div class="card-actions">
+            <button class="icon-btn" title="${it.used ? '标为未使用' : '标为已使用'}" onclick="toggleUsed(${realIdx})">${it.used ? '↩️' : '✅'}</button>
+            <button class="icon-btn" title="删除" onclick="deleteItem(${realIdx})">🗑️</button>
+          </div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function toggleUsed(idx) {
+  items[idx].used = !items[idx].used;
+  saveItems();
+  render();
+}
+
+function deleteItem(idx) {
+  if (confirm('确认删除这条灵感？')) {
+    items.splice(idx, 1);
+    saveItems();
+    render();
+  }
+}
+
+// Filters
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const f = btn.dataset.filter;
+    const fc = btn.dataset.filterClient;
+    const ft = btn.dataset.filterType;
+    if (f === 'all') {
+      filterClient = null; filterType = null; filterAll = true;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    } else {
+      document.querySelector('[data-filter="all"]').classList.remove('active');
+      if (fc) {
+        filterClient = btn.classList.contains('active') ? null : fc;
+      }
+      if (ft) {
+        filterType = btn.classList.contains('active') ? null : ft;
+      }
+      btn.classList.toggle('active');
+    }
+    render();
+  });
+});
+
+document.getElementById('search-input').addEventListener('input', e => {
+  searchQ = e.target.value;
+  render();
+});
+
+// Modal
+const modal = document.getElementById('modal');
+document.getElementById('add-btn').addEventListener('click', () => modal.classList.add('open'));
+document.getElementById('modal-cancel').addEventListener('click', () => modal.classList.remove('open'));
+modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open'); });
+
+document.getElementById('modal-save').addEventListener('click', () => {
+  const title = document.getElementById('f-title').value.trim();
+  if (!title) { alert('请填写灵感标题'); return; }
+  const item = {
+    id: Date.now(),
+    url: document.getElementById('f-url').value.trim(),
+    title,
+    platform: document.getElementById('f-platform').value,
+    type: document.getElementById('f-type').value,
+    client: document.getElementById('f-client').value,
+    priority: document.getElementById('f-priority').value,
+    note: document.getElementById('f-note').value.trim(),
+    date: new Date().toISOString(),
+    used: false,
+  };
+  items.unshift(item);
+  saveItems();
+  render();
+  modal.classList.remove('open');
+  // Reset form
+  ['f-url','f-title','f-note'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('f-priority').value = 'mid';
+});
+
+loadItems();
+</script>
+</body>
+</html>

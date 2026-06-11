@@ -341,13 +341,14 @@
 <div class="filters">
   <button class="filter-btn active" data-filter="all">全部</button>
   <div class="filter-sep"></div>
+  <button class="filter-btn" data-filter-client="maiko">🍵 Maiko Matcha</button>
   <button class="filter-btn" data-filter-client="restaurant">🍜 餐厅</button>
   <button class="filter-btn" data-filter-client="cafe">☕ 咖啡</button>
   <button class="filter-btn" data-filter-client="other">📦 其他</button>
   <div class="filter-sep"></div>
   <button class="filter-btn" data-filter-type="drinks">🧋 饮品</button>
   <button class="filter-btn" data-filter-type="food">🍽️ 食物</button>
-  <button class="filter-btn" data-filter-type="trendy">🔥 Trendy</button>
+  <button class="filter-btn" data-filter-type="people">🎭 人物趣味</button>
   <input class="search-box" placeholder="🔍 搜索灵感..." id="search-input" />
 </div>
 
@@ -382,7 +383,7 @@
         <select id="f-type">
           <option value="drinks">🧋 饮品</option>
           <option value="food">🍽️ 食物</option>
-          <option value="trendy">🔥 Trendy</option>
+          <option value="people">🎭 人物趣味</option>
           <option value="other">📌 其他</option>
         </select>
       </div>
@@ -392,9 +393,10 @@
         <label>适用客户</label>
         <select id="f-client">
           <option value="通用">通用</option>
-          <option value="餐厅">餐厅</option>
-          <option value="咖啡">咖啡</option>
-          <option value="其他">其他</option>
+          <option value="Maiko Matcha">🍵 Maiko Matcha</option>
+          <option value="餐厅">🍜 餐厅</option>
+          <option value="咖啡">☕ 咖啡</option>
+          <option value="其他">📦 其他</option>
         </select>
       </div>
       <div class="form-group">
@@ -419,8 +421,8 @@
 
 <script>
 const STORAGE_KEY = 'inspo_items';
-const TYPE_LABELS = { drinks:'饮品', food:'食物', trendy:'Trendy', other:'其他' };
-const TYPE_EMOJIS = { drinks:'🧋', food:'🍽️', trendy:'🔥', other:'📌' };
+const TYPE_LABELS = { drinks:'饮品', food:'食物', people:'人物趣味', other:'其他' };
+const TYPE_EMOJIS = { drinks:'🧋', food:'🍽️', people:'🎭', other:'📌' };
 const PLATFORM_CLASS = { TikTok:'tiktok', Instagram:'instagram', '小红书':'xiaohongshu', YouTube:'youtube' };
 
 let items = [];
@@ -442,7 +444,7 @@ function saveItems() {
 function getFiltered() {
   return items.filter(it => {
     if (filterClient) {
-      const map = { restaurant:'餐厅', cafe:'咖啡', other:'其他' };
+      const map = { maiko:'Maiko Matcha', restaurant:'餐厅', cafe:'咖啡', other:'其他' };
       if (it.client !== map[filterClient] && filterClient !== 'all') {
         if (!(filterClient === 'other' && it.client === '通用')) return false;
       }

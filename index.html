@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+  <!DOCTYPE html>
 <html lang="zh">
 <head>
 <meta charset="UTF-8">
@@ -6,331 +6,102 @@
 <title>Social Media 灵感库</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-
   :root {
-    --bg: #0f0f0f;
-    --surface: #1a1a1a;
-    --surface2: #242424;
-    --border: #2e2e2e;
-    --accent: #ff5c35;
-    --accent2: #ffb347;
-    --text: #f0f0f0;
-    --text-muted: #888;
-    --tag-bg: #2a2a2a;
-    --radius: 12px;
-    --font: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    --bg: #0f0f0f; --surface: #1a1a1a; --surface2: #242424;
+    --border: #2e2e2e; --accent: #ff5c35; --accent2: #ffb347;
+    --text: #f0f0f0; --text-muted: #888; --tag-bg: #2a2a2a;
+    --radius: 12px; --font: 'Segoe UI', system-ui, -apple-system, sans-serif;
   }
-
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: var(--font);
-    min-height: 100vh;
-    padding: 24px;
-  }
-
-  header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 28px;
-    flex-wrap: wrap;
-    gap: 12px;
-  }
-
-  .logo {
-    font-size: 22px;
-    font-weight: 700;
-    letter-spacing: -0.5px;
-  }
+  body { background: var(--bg); color: var(--text); font-family: var(--font); min-height: 100vh; padding: 24px; }
+  header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 28px; flex-wrap: wrap; gap: 12px; }
+  .logo { font-size: 22px; font-weight: 700; letter-spacing: -0.5px; }
   .logo span { color: var(--accent); }
-
-  .stats {
-    display: flex;
-    gap: 16px;
-  }
-  .stat {
-    text-align: center;
-  }
-  .stat-num {
-    font-size: 20px;
-    font-weight: 700;
-    color: var(--accent);
-  }
-  .stat-label {
-    font-size: 11px;
-    color: var(--text-muted);
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-  }
-
-  /* Filters */
-  .filters {
-    display: flex;
-    gap: 8px;
-    margin-bottom: 20px;
-    flex-wrap: wrap;
-    align-items: center;
-  }
-  .filter-btn {
-    padding: 6px 14px;
-    border-radius: 20px;
-    border: 1px solid var(--border);
-    background: var(--surface);
-    color: var(--text-muted);
-    font-size: 13px;
-    cursor: pointer;
-    transition: all 0.15s;
-  }
-  .filter-btn:hover, .filter-btn.active {
-    background: var(--accent);
-    color: #fff;
-    border-color: var(--accent);
-  }
-  .filter-sep {
-    width: 1px;
-    height: 24px;
-    background: var(--border);
-    margin: 0 4px;
-  }
-  .search-box {
-    margin-left: auto;
-    padding: 6px 14px;
-    border-radius: 20px;
-    border: 1px solid var(--border);
-    background: var(--surface);
-    color: var(--text);
-    font-size: 13px;
-    width: 200px;
-    outline: none;
-    transition: border 0.15s;
-  }
+  .stats { display: flex; gap: 16px; }
+  .stat { text-align: center; }
+  .stat-num { font-size: 20px; font-weight: 700; color: var(--accent); }
+  .stat-label { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+  .filters { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; align-items: center; }
+  .filter-btn { padding: 6px 14px; border-radius: 20px; border: 1px solid var(--border); background: var(--surface); color: var(--text-muted); font-size: 13px; cursor: pointer; transition: all 0.15s; }
+  .filter-btn:hover, .filter-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .filter-sep { width: 1px; height: 24px; background: var(--border); margin: 0 4px; }
+  .search-box { margin-left: auto; padding: 6px 14px; border-radius: 20px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 13px; width: 200px; outline: none; transition: border 0.15s; }
   .search-box:focus { border-color: var(--accent); }
   .search-box::placeholder { color: var(--text-muted); }
-
-  /* Grid */
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 16px;
-  }
-
-  /* Card */
-  .card {
-    background: var(--surface);
-    border-radius: var(--radius);
-    border: 1px solid var(--border);
-    overflow: hidden;
-    transition: transform 0.15s, border-color 0.15s;
-  }
-  .card:hover {
-    transform: translateY(-2px);
-    border-color: #444;
-  }
-
-  .card-thumb {
-    width: 100%;
-    height: 140px;
-    background: var(--surface2);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 40px;
-    position: relative;
-    overflow: hidden;
-  }
-  .card-thumb-emoji {
-    font-size: 48px;
-    opacity: 0.7;
-  }
-  .platform-badge {
-    position: absolute;
-    top: 10px;
-    right: 10px;
-    padding: 3px 9px;
-    border-radius: 10px;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.3px;
-  }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+  .card { background: var(--surface); border-radius: var(--radius); border: 1px solid var(--border); overflow: hidden; transition: transform 0.15s, border-color 0.15s; }
+  .card:hover { transform: translateY(-2px); border-color: #444; }
+  .card-thumb { width: 100%; height: 140px; background: var(--surface2); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+  .card-thumb-emoji { font-size: 48px; opacity: 0.7; }
+  .platform-badge { position: absolute; top: 10px; right: 10px; padding: 3px 9px; border-radius: 10px; font-size: 11px; font-weight: 600; }
   .tiktok { background: #ff0050; color: #fff; }
   .instagram { background: #c13584; color: #fff; }
   .xiaohongshu { background: #ff2442; color: #fff; }
   .youtube { background: #ff0000; color: #fff; }
-
   .card-body { padding: 14px; }
-
-  .card-title {
-    font-size: 14px;
-    font-weight: 600;
-    line-height: 1.4;
-    margin-bottom: 8px;
-  }
-
-  .card-meta {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-    margin-bottom: 10px;
-  }
-  .tag {
-    padding: 3px 9px;
-    border-radius: 8px;
-    background: var(--tag-bg);
-    font-size: 11px;
-    color: var(--text-muted);
-    border: 1px solid var(--border);
-  }
+  .card-title { font-size: 14px; font-weight: 600; line-height: 1.4; margin-bottom: 8px; }
+  .card-meta { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+  .tag { padding: 3px 9px; border-radius: 8px; background: var(--tag-bg); font-size: 11px; color: var(--text-muted); border: 1px solid var(--border); }
   .tag.client { color: var(--accent2); border-color: #3a2e1a; background: #1e1a0f; }
   .tag.type { color: #7ec8f0; border-color: #1a2a3a; background: #0f1a22; }
-
-  .card-note {
-    font-size: 12px;
-    color: var(--text-muted);
-    line-height: 1.5;
-    margin-bottom: 10px;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
-
-  .card-footer {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-top: 1px solid var(--border);
-    padding-top: 10px;
-    margin-top: 4px;
-  }
+  .card-note { font-size: 12px; color: var(--text-muted); line-height: 1.5; margin-bottom: 10px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .card-footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border); padding-top: 10px; margin-top: 4px; }
   .card-date { font-size: 11px; color: var(--text-muted); }
   .card-actions { display: flex; gap: 8px; }
-  .icon-btn {
-    background: none;
-    border: none;
-    cursor: pointer;
-    color: var(--text-muted);
-    font-size: 14px;
-    padding: 2px 4px;
-    border-radius: 4px;
-    transition: color 0.15s;
-  }
+  .icon-btn { background: none; border: none; cursor: pointer; color: var(--text-muted); font-size: 14px; padding: 2px 4px; border-radius: 4px; transition: color 0.15s; }
   .icon-btn:hover { color: var(--accent); }
-
-  /* Add button */
-  .add-btn {
-    position: fixed;
-    bottom: 28px;
-    right: 28px;
-    width: 52px;
-    height: 52px;
-    border-radius: 50%;
-    background: var(--accent);
-    color: #fff;
-    font-size: 26px;
-    border: none;
-    cursor: pointer;
-    box-shadow: 0 4px 20px rgba(255,92,53,0.4);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: transform 0.15s, box-shadow 0.15s;
-    z-index: 100;
-  }
-  .add-btn:hover { transform: scale(1.08); box-shadow: 0 6px 24px rgba(255,92,53,0.5); }
-
-  /* Modal */
-  .modal-overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,0.7);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 200;
-    padding: 20px;
-    display: none;
-  }
+  .add-btn { position: fixed; bottom: 28px; right: 28px; width: 52px; height: 52px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 26px; border: none; cursor: pointer; box-shadow: 0 4px 20px rgba(255,92,53,0.4); display: flex; align-items: center; justify-content: center; transition: transform 0.15s, box-shadow 0.15s; z-index: 100; }
+  .add-btn:hover { transform: scale(1.08); }
+  .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.7); display: none; align-items: center; justify-content: center; z-index: 200; padding: 20px; }
   .modal-overlay.open { display: flex; }
-  .modal {
-    background: var(--surface);
-    border-radius: 16px;
-    border: 1px solid var(--border);
-    width: 100%;
-    max-width: 480px;
-    padding: 24px;
-  }
+  .modal { background: var(--surface); border-radius: 16px; border: 1px solid var(--border); width: 100%; max-width: 480px; padding: 24px; max-height: 90vh; overflow-y: auto; }
   .modal h2 { font-size: 18px; margin-bottom: 20px; }
   .form-group { margin-bottom: 16px; }
-  .form-group label {
-    display: block;
-    font-size: 12px;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    color: var(--text-muted);
-    margin-bottom: 6px;
-  }
-  .form-group input,
-  .form-group select,
-  .form-group textarea {
-    width: 100%;
-    padding: 10px 12px;
-    border-radius: 8px;
-    border: 1px solid var(--border);
-    background: var(--surface2);
-    color: var(--text);
-    font-size: 14px;
-    font-family: var(--font);
-    outline: none;
-    transition: border 0.15s;
-    resize: vertical;
-  }
-  .form-group input:focus,
-  .form-group select:focus,
-  .form-group textarea:focus { border-color: var(--accent); }
+  .form-group label { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-muted); margin-bottom: 6px; }
+  .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface2); color: var(--text); font-size: 14px; font-family: var(--font); outline: none; transition: border 0.15s; resize: vertical; }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--accent); }
   .form-group select option { background: var(--surface2); }
-
   .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-
   .modal-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px; }
-  .btn {
-    padding: 9px 20px;
-    border-radius: 8px;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    border: none;
-    transition: opacity 0.15s;
-  }
+  .btn { padding: 9px 20px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; border: none; transition: opacity 0.15s; }
   .btn-primary { background: var(--accent); color: #fff; }
   .btn-secondary { background: var(--surface2); color: var(--text-muted); border: 1px solid var(--border); }
   .btn:hover { opacity: 0.85; }
-
-  .empty-state {
-    text-align: center;
-    padding: 60px 20px;
-    color: var(--text-muted);
-    grid-column: 1 / -1;
-  }
+  .empty-state { text-align: center; padding: 60px 20px; color: var(--text-muted); grid-column: 1 / -1; }
   .empty-state .icon { font-size: 48px; margin-bottom: 12px; }
   .empty-state p { font-size: 14px; }
+  .priority-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 4px; }
+  .p-high { background: #ff5c35; } .p-mid { background: #ffb347; } .p-low { background: #4caf8a; }
+  .loading { text-align: center; padding: 40px; color: var(--text-muted); grid-column: 1/-1; }
+  .sync-indicator { font-size: 11px; color: var(--text-muted); margin-left: 8px; }
+  .sync-indicator.syncing { color: #ffb347; }
+  .sync-indicator.ok { color: #4caf8a; }
 
-  /* Priority dot */
-  .priority-dot {
-    width: 8px; height: 8px;
-    border-radius: 50%;
-    display: inline-block;
-    margin-right: 4px;
-  }
-  .p-high { background: #ff5c35; }
-  .p-mid  { background: #ffb347; }
-  .p-low  { background: #4caf8a; }
+  /* Login screen */
+  .login-screen { position: fixed; inset: 0; background: var(--bg); display: flex; align-items: center; justify-content: center; z-index: 999; }
+  .login-box { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 36px; width: 100%; max-width: 340px; text-align: center; }
+  .login-box h2 { font-size: 22px; margin-bottom: 8px; }
+  .login-box p { font-size: 13px; color: var(--text-muted); margin-bottom: 24px; }
+  .login-box input { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface2); color: var(--text); font-size: 15px; outline: none; text-align: center; letter-spacing: 2px; margin-bottom: 12px; }
+  .login-box input:focus { border-color: var(--accent); }
+  .login-error { color: #ff5c35; font-size: 12px; margin-top: -6px; margin-bottom: 10px; min-height: 16px; }
 </style>
 </head>
 <body>
 
+<!-- Login Screen -->
+<div class="login-screen" id="login-screen">
+  <div class="login-box">
+    <div style="font-size:36px;margin-bottom:12px">✦</div>
+    <h2>灵感<span style="color:var(--accent)">库</span></h2>
+    <p>请输入团队密码</p>
+    <input type="password" id="login-input" placeholder="••••••" />
+    <div class="login-error" id="login-error"></div>
+    <button class="btn btn-primary" style="width:100%" id="login-btn">进入</button>
+  </div>
+</div>
+
 <header>
-  <div class="logo">✦ 灵感<span>库</span></div>
+  <div class="logo">✦ 灵感<span>库</span> <span class="sync-indicator" id="sync-indicator">●</span></div>
   <div class="stats">
     <div class="stat"><div class="stat-num" id="total-count">0</div><div class="stat-label">总灵感</div></div>
     <div class="stat"><div class="stat-num" id="client-count">0</div><div class="stat-label">客户</div></div>
@@ -352,8 +123,7 @@
   <input class="search-box" placeholder="🔍 搜索灵感..." id="search-input" />
 </div>
 
-<div class="grid" id="grid"></div>
-
+<div class="grid" id="grid"><div class="loading">⏳ 加载中...</div></div>
 <button class="add-btn" id="add-btn" title="添加灵感">＋</button>
 
 <!-- Modal -->
@@ -420,34 +190,103 @@
 </div>
 
 <script>
-const STORAGE_KEY = 'inspo_items';
+// ── CONFIG ──────────────────────────────────────────
+const SUPABASE_URL = 'https://sjdxpdbjfmilggyndbhc.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_aPLEw5and9y8VKHaTnaFBQ_TnSfpt6u';
+const TEAM_PASSWORD = 'inspo2024';  // 团队密码，可自行修改
+const TABLE = 'inspirations';
+// ────────────────────────────────────────────────────
+
 const TYPE_LABELS = { drinks:'饮品', food:'食物', people:'人物趣味', other:'其他' };
 const TYPE_EMOJIS = { drinks:'🧋', food:'🍽️', people:'🎭', other:'📌' };
 const PLATFORM_CLASS = { TikTok:'tiktok', Instagram:'instagram', '小红书':'xiaohongshu', YouTube:'youtube' };
 
 let items = [];
-let filterAll = true, filterClient = null, filterType = null, searchQ = '';
+let filterClient = null, filterType = null, searchQ = '';
 
-// Load from storage
-function loadItems() {
+// ── LOGIN ────────────────────────────────────────────
+const loginScreen = document.getElementById('login-screen');
+if (sessionStorage.getItem('inspo_auth') === 'ok') {
+  loginScreen.style.display = 'none';
+  loadItems();
+}
+document.getElementById('login-btn').addEventListener('click', doLogin);
+document.getElementById('login-input').addEventListener('keydown', e => { if (e.key === 'Enter') doLogin(); });
+function doLogin() {
+  const val = document.getElementById('login-input').value;
+  if (val === TEAM_PASSWORD) {
+    sessionStorage.setItem('inspo_auth', 'ok');
+    loginScreen.style.display = 'none';
+    loadItems();
+  } else {
+    document.getElementById('login-error').textContent = '密码错误，请重试';
+  }
+}
+
+// ── SUPABASE API ─────────────────────────────────────
+const headers = {
+  'apikey': SUPABASE_KEY,
+  'Authorization': 'Bearer ' + SUPABASE_KEY,
+  'Content-Type': 'application/json',
+  'Prefer': 'return=representation'
+};
+
+function setSync(state) {
+  const el = document.getElementById('sync-indicator');
+  el.className = 'sync-indicator ' + state;
+  el.textContent = state === 'syncing' ? '⟳' : state === 'ok' ? '●' : '●';
+}
+
+async function loadItems() {
+  setSync('syncing');
   try {
-    const r = localStorage.getItem(STORAGE_KEY);
-    if (r) items = JSON.parse(r);
-  } catch(e) { items = []; }
+    const res = await fetch(`${SUPABASE_URL}/rest/v1/${TABLE}?order=created_at.desc`, { headers });
+    if (!res.ok) throw new Error(await res.text());
+    items = await res.json();
+    setSync('ok');
+  } catch(e) {
+    console.error(e);
+    setSync('');
+    document.getElementById('grid').innerHTML = `<div class="empty-state"><div class="icon">⚠️</div><p>无法连接数据库，请检查设置<br><small>${e.message}</small></p></div>`;
+    return;
+  }
   render();
 }
 
-function saveItems() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+async function addItem(item) {
+  setSync('syncing');
+  const res = await fetch(`${SUPABASE_URL}/rest/v1/${TABLE}`, {
+    method: 'POST', headers,
+    body: JSON.stringify(item)
+  });
+  if (!res.ok) { alert('保存失败: ' + await res.text()); setSync(''); return; }
+  setSync('ok');
+  await loadItems();
 }
 
+async function updateItem(id, patch) {
+  setSync('syncing');
+  await fetch(`${SUPABASE_URL}/rest/v1/${TABLE}?id=eq.${id}`, {
+    method: 'PATCH', headers,
+    body: JSON.stringify(patch)
+  });
+  setSync('ok');
+  await loadItems();
+}
+
+async function deleteItemById(id) {
+  setSync('syncing');
+  await fetch(`${SUPABASE_URL}/rest/v1/${TABLE}?id=eq.${id}`, { method: 'DELETE', headers });
+  setSync('ok');
+  await loadItems();
+}
+
+// ── RENDER ───────────────────────────────────────────
 function getFiltered() {
   return items.filter(it => {
     if (filterClient) {
       const map = { maiko:'Maiko Matcha', restaurant:'餐厅', cafe:'咖啡', other:'其他' };
-      if (it.client !== map[filterClient] && filterClient !== 'all') {
-        if (!(filterClient === 'other' && it.client === '通用')) return false;
-      }
+      if (it.client !== map[filterClient]) return false;
     }
     if (filterType && it.type !== filterType) return false;
     if (searchQ) {
@@ -461,8 +300,6 @@ function getFiltered() {
 function render() {
   const filtered = getFiltered();
   const grid = document.getElementById('grid');
-
-  // Stats
   const clients = new Set(items.map(i => i.client).filter(c => c !== '通用'));
   document.getElementById('total-count').textContent = items.length;
   document.getElementById('client-count').textContent = clients.size;
@@ -473,13 +310,12 @@ function render() {
     return;
   }
 
-  grid.innerHTML = filtered.map((it, idx) => {
-    const realIdx = items.indexOf(it);
+  grid.innerHTML = filtered.map(it => {
     const platClass = PLATFORM_CLASS[it.platform] || 'tiktok';
     const emoji = TYPE_EMOJIS[it.type] || '📌';
     const typeLabel = TYPE_LABELS[it.type] || it.type;
     const pClass = it.priority === 'high' ? 'p-high' : it.priority === 'low' ? 'p-low' : 'p-mid';
-    const dateStr = new Date(it.date).toLocaleDateString('zh-CN', { month:'short', day:'numeric' });
+    const dateStr = new Date(it.created_at).toLocaleDateString('zh-CN', { month:'short', day:'numeric' });
     const usedStyle = it.used ? 'opacity:0.5' : '';
     return `
     <div class="card" style="${usedStyle}">
@@ -498,8 +334,8 @@ function render() {
         <div class="card-footer">
           <span class="card-date">${dateStr}</span>
           <div class="card-actions">
-            <button class="icon-btn" title="${it.used ? '标为未使用' : '标为已使用'}" onclick="toggleUsed(${realIdx})">${it.used ? '↩️' : '✅'}</button>
-            <button class="icon-btn" title="删除" onclick="deleteItem(${realIdx})">🗑️</button>
+            <button class="icon-btn" onclick="toggleUsed('${it.id}', ${it.used})">${it.used ? '↩️' : '✅'}</button>
+            <button class="icon-btn" onclick="deleteConfirm('${it.id}')">🗑️</button>
           </div>
         </div>
       </div>
@@ -507,60 +343,40 @@ function render() {
   }).join('');
 }
 
-function toggleUsed(idx) {
-  items[idx].used = !items[idx].used;
-  saveItems();
-  render();
-}
+function toggleUsed(id, current) { updateItem(id, { used: !current }); }
+function deleteConfirm(id) { if (confirm('确认删除这条灵感？')) deleteItemById(id); }
 
-function deleteItem(idx) {
-  if (confirm('确认删除这条灵感？')) {
-    items.splice(idx, 1);
-    saveItems();
-    render();
-  }
-}
-
-// Filters
+// ── FILTERS ──────────────────────────────────────────
 document.querySelectorAll('.filter-btn').forEach(btn => {
   btn.addEventListener('click', () => {
     const f = btn.dataset.filter;
     const fc = btn.dataset.filterClient;
     const ft = btn.dataset.filterType;
     if (f === 'all') {
-      filterClient = null; filterType = null; filterAll = true;
+      filterClient = null; filterType = null;
       document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
     } else {
       document.querySelector('[data-filter="all"]').classList.remove('active');
-      if (fc) {
-        filterClient = btn.classList.contains('active') ? null : fc;
-      }
-      if (ft) {
-        filterType = btn.classList.contains('active') ? null : ft;
-      }
+      if (fc) { filterClient = btn.classList.contains('active') ? null : fc; }
+      if (ft) { filterType = btn.classList.contains('active') ? null : ft; }
       btn.classList.toggle('active');
     }
     render();
   });
 });
+document.getElementById('search-input').addEventListener('input', e => { searchQ = e.target.value; render(); });
 
-document.getElementById('search-input').addEventListener('input', e => {
-  searchQ = e.target.value;
-  render();
-});
-
-// Modal
+// ── MODAL ────────────────────────────────────────────
 const modal = document.getElementById('modal');
 document.getElementById('add-btn').addEventListener('click', () => modal.classList.add('open'));
 document.getElementById('modal-cancel').addEventListener('click', () => modal.classList.remove('open'));
 modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open'); });
 
-document.getElementById('modal-save').addEventListener('click', () => {
+document.getElementById('modal-save').addEventListener('click', async () => {
   const title = document.getElementById('f-title').value.trim();
   if (!title) { alert('请填写灵感标题'); return; }
   const item = {
-    id: Date.now(),
     url: document.getElementById('f-url').value.trim(),
     title,
     platform: document.getElementById('f-platform').value,
@@ -568,19 +384,13 @@ document.getElementById('modal-save').addEventListener('click', () => {
     client: document.getElementById('f-client').value,
     priority: document.getElementById('f-priority').value,
     note: document.getElementById('f-note').value.trim(),
-    date: new Date().toISOString(),
     used: false,
   };
-  items.unshift(item);
-  saveItems();
-  render();
   modal.classList.remove('open');
-  // Reset form
   ['f-url','f-title','f-note'].forEach(id => document.getElementById(id).value = '');
   document.getElementById('f-priority').value = 'mid';
+  await addItem(item);
 });
-
-loadItems();
 </script>
 </body>
 </html>
